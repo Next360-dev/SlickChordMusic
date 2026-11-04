@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { PageHeader } from '@/components/PageHeader';
-import { Shelves, TrackShelf } from '@/components/music/ShelfView';
+import { HomeGreeting } from '@/components/home/HomeGreeting';
+import { HomeHero } from '@/components/home/HomeHero';
+import { MadeForYouRow, findMixShelf } from '@/components/home/MadeForYouRow';
+import { RecentRow } from '@/components/home/RecentRow';
+import { Shelves } from '@/components/music/ShelfView';
 import { LoadError, LoadMoreError, NeedsExtension } from '@/components/music/States';
 import { useHome, useLibrary, useYouTubeReady } from '@/data/music/queries';
-import type { Track } from '@/data/music/types';
+import type { MusicItem, Shelf, Track } from '@/data/music/types';
 import { HomeSkeleton } from '@/skeletons/PageSkeletons';
 import { ShelfSkeleton } from '@/skeletons/ShelfSkeleton';
 
@@ -23,11 +27,29 @@ function useRecentlyPlayed(): Track[] {
   return first.filter((t) => !seen.has(t.videoId) && seen.add(t.videoId)).slice(0, RECENT_LIMIT);
 }
 
-/** YouTube Music's home feed, as Apple's Home: shelf after shelf, more as you scroll. */
+const HERO_COUNT = 5;
+
+/** The first albums and playlists of the feed, with artwork: the featured carousel. */
+function heroItems(shelves: Shelf[]): MusicItem[] {
+  const seen = new Set<string>();
+  const picked: MusicItem[] = [];
+  for (const shelf of shelves) {
+    for (const item of shelf.items) {
+      if ((item.kind !== 'album' && item.kind !== 'playlist') || !item.thumbnail || seen.has(item.id)) continue;
+      seen.add(item.id);
+      picked.push(item);
+      if (picked.length === HERO_COUNT) return picked;
+    }
+  }
+  return picked;
+}
+
+/** YouTube Music's home feed: a featured carousel, your history, your mixes, then shelf after shelf, more as you scroll. */
 export default function HomePage() {
   const { missing } = useYouTubeReady();
   const home = useHome();
   const recent = useRecentlyPlayed();
+  const madeForYou = useLibrary('made-for-you');
   const sentinel = useRef<HTMLDivElement>(null);
 
   // Loads the next shelves before the bottom comes into view; after a failed
@@ -68,11 +90,18 @@ export default function HomePage() {
   const shelves = home.data.pages
     .flatMap((page) => page.data)
     .filter((shelf) => !(recent.length > 0 && shelf.title.trim().toLowerCase() === RECENT_TITLE.toLowerCase()));
+  // Your mixes: the Made for You library page when it has any, else a mixes shelf in the feed.
+  const libraryMixes = madeForYou.data?.pages[0]?.data.grid ?? [];
+  const feedMixes = libraryMixes.length ? undefined : findMixShelf(shelves);
+  const mixItems = libraryMixes.length ? libraryMixes : (feedMixes?.items ?? []);
+  const rest = feedMixes ? shelves.filter((shelf) => shelf !== feedMixes) : shelves;
   return (
     <>
-      <PageHeader title="Home" />
-      {recent.length > 0 && <TrackShelf title={RECENT_TITLE} to="/library/recent" tracks={recent} source={RECENT_SOURCE} />}
-      <Shelves shelves={shelves} />
+      <HomeGreeting />
+      <HomeHero items={heroItems(shelves)} />
+      {recent.length > 0 && <RecentRow title={RECENT_TITLE} to="/library/recent" tracks={recent} source={RECENT_SOURCE} />}
+      <MadeForYouRow title="Made for You" items={mixItems} to="/library/made-for-you" />
+      <Shelves shelves={rest} />
       <div ref={sentinel} />
       {home.isFetchingNextPage && <ShelfSkeleton kind="square" />}
       {home.isFetchNextPageError && <LoadMoreError onRetry={() => void home.fetchNextPage()} />}
