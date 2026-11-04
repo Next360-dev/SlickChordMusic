@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PrefetchLink } from '@/components/PrefetchLink';
 import { PlayIcon } from '@/components/icons/Transport';
@@ -8,6 +9,7 @@ import { playList } from '@/components/music/play';
 import type { Track } from '@/data/music/types';
 import type { QueueSource } from '@/playback/queue/timeline';
 import { GlassButton } from './GlassButton';
+import { useReveal } from './useReveal';
 
 interface RecentRowProps {
   title: string;
@@ -22,6 +24,8 @@ interface RecentRowProps {
  */
 export function RecentRow({ title, to, tracks, source }: RecentRowProps) {
   const list = useRef<HTMLUListElement>(null);
+  const section = useRef<HTMLElement>(null);
+  useReveal(section, tracks.length);
   const [edges, setEdges] = useState({ start: true, end: false });
 
   const measure = useCallback(() => {
@@ -45,8 +49,8 @@ export function RecentRow({ title, to, tracks, source }: RecentRowProps) {
   };
 
   return (
-    <section className="pt-9" aria-label={title}>
-      <div className="mx-(--body-gutter) mb-3.5 flex items-center justify-between">
+    <section ref={section} className="pt-9" aria-label={title}>
+      <div data-reveal className="mx-(--body-gutter) mb-3.5 flex items-center justify-between">
         <h2 className="type-title-2-emphasized">
           <PrefetchLink to={to} className="group/title inline-flex items-center gap-0.5">
             {title}
@@ -68,8 +72,13 @@ export function RecentRow({ title, to, tracks, source }: RecentRowProps) {
         className="flex gap-4 overflow-x-auto overscroll-x-none px-(--body-gutter) pb-1 snap-x scroll-px-(--body-gutter) [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {tracks.map((track, i) => (
-          <li key={track.videoId} className="group/card w-[136px] shrink-0 snap-start">
-            <div className="relative">
+          <li key={track.videoId} data-reveal className="group/card w-[136px] shrink-0 snap-start">
+            <motion.div
+              className="relative"
+              whileHover={{ y: -5, scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               <Artwork src={track.thumbnail} displayWidth={136} radius="16px" />
               <button
                 type="button"
@@ -77,10 +86,10 @@ export function RecentRow({ title, to, tracks, source }: RecentRowProps) {
                 onClick={() => playList(tracks, i, { source })}
                 className="absolute inset-0 rounded-[16px] focus-visible:outline-2 focus-visible:outline-key"
               />
-              <span className="pointer-events-none absolute right-2 bottom-2 grid size-[34px] place-items-center rounded-full bg-black/45 text-white opacity-0 shadow-md [backdrop-filter:blur(14px)_saturate(180%)] transition-opacity duration-150 group-hover/card:opacity-100 group-focus-within/card:opacity-100">
+              <span className="pointer-events-none absolute right-2 bottom-2 grid size-[34px] place-items-center rounded-full bg-black/60 text-white opacity-0 shadow-md ring-1 ring-white/20 transition-opacity duration-150 group-hover/card:opacity-100 group-focus-within/card:opacity-100">
                 <PlayIcon size={16} />
               </span>
-            </div>
+            </motion.div>
             <div className="mt-2 flex min-w-0 items-center type-callout-emphasized [&>:first-child]:truncate">
               <span>{track.title}</span>
               {track.explicit && <ExplicitBadge />}

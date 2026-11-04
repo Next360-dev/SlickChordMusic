@@ -1,5 +1,6 @@
-import { Glass } from '@samasante/liquid-glass';
+import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
+import { glassNeutral } from './glassStyle';
 
 interface GlassButtonProps {
   label: string;
@@ -8,23 +9,23 @@ interface GlassButtonProps {
   /** Side of the round button, in px. */
   size?: number;
   disabled?: boolean;
-  /** A solid colour mixed into the glass (CSS colour), for the primary action. */
-  tint?: string;
 }
 
-/** A round liquid-glass button: the lens is the chrome, the real <button> sits crisp on top. */
-export function GlassButton({ label, onClick, children, size = 40, disabled, tint = 'rgba(255,255,255,0.14)' }: GlassButtonProps) {
+/** A round glass button that springs on hover and press. */
+export function GlassButton({ label, onClick, children, size = 40, disabled }: GlassButtonProps) {
   return (
-    <Glass className="relative shrink-0" style={{ width: size, height: size, borderRadius: 999, background: tint }}>
-      <button
-        type="button"
-        aria-label={label}
-        disabled={disabled}
-        onClick={onClick}
-        className="absolute inset-0 grid place-items-center rounded-full text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-white/70 disabled:opacity-35"
-      >
-        {children}
-      </button>
-    </Glass>
+    <motion.button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      whileHover={disabled ? undefined : { scale: 1.1 }}
+      whileTap={disabled ? undefined : { scale: 0.92 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+      style={{ width: size, height: size }}
+      className={`grid shrink-0 place-items-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-white/70 disabled:opacity-35 ${glassNeutral}`}
+    >
+      {children}
+    </motion.button>
   );
 }

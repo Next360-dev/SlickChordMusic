@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { motion } from 'motion/react';
+import { useRef, useState } from 'react';
 import { PrefetchLink } from '@/components/PrefetchLink';
 import { PlayIcon } from '@/components/icons/Transport';
 import { hrefFor } from '@/components/music/links';
@@ -7,6 +8,7 @@ import type { MusicItem, Shelf } from '@/data/music/types';
 import { sizedArtwork } from '@/lib/artwork';
 import { GlassButton } from './GlassButton';
 import { playItem } from './playItem';
+import { useReveal } from './useReveal';
 
 /** One colour wash per card, in the order they appear. */
 const WASHES = [
@@ -38,12 +40,23 @@ function MixCard({ item, wash }: { item: MusicItem; wash: string }) {
     }
   };
   return (
-    <li className="group/mix relative isolate h-[132px] overflow-hidden rounded-[20px] text-white" style={{ background: wash }}>
+    <li data-reveal>
+    <motion.div
+      className="group/mix relative isolate h-[132px] overflow-hidden rounded-[20px] text-white"
+      style={{ background: wash }}
+      whileHover={{ y: -4, scale: 1.02 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+    >
       {item.thumbnail && (
-        <div
+        <img
           aria-hidden="true"
-          className="absolute inset-y-0 right-0 w-3/5 bg-cover bg-center opacity-45 [mask-image:linear-gradient(to_right,transparent,black_70%)]"
-          style={{ backgroundImage: `url(${sizedArtwork(item.thumbnail, 160)})` }}
+          alt=""
+          src={sizedArtwork(item.thumbnail, 160)}
+          referrerPolicy="no-referrer"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-y-0 right-0 h-full w-3/5 object-cover opacity-45 [mask-image:linear-gradient(to_right,transparent,black_70%)]"
         />
       )}
       {href && <PrefetchLink to={href} aria-label={item.title} className="absolute inset-0 z-1 rounded-[inherit]" />}
@@ -56,6 +69,7 @@ function MixCard({ item, wash }: { item: MusicItem; wash: string }) {
           <PlayIcon size={18} />
         </GlassButton>
       </div>
+    </motion.div>
     </li>
   );
 }
@@ -63,10 +77,12 @@ function MixCard({ item, wash }: { item: MusicItem; wash: string }) {
 /** Personal mixes as colour-washed glass cards, five to a row; the title links to [to] when there's a page behind it. */
 export function MadeForYouRow({ title, items, to }: { title: string; items: MusicItem[]; to?: string | null }) {
   const cards = items.filter((i) => i.thumbnail).slice(0, MAX_CARDS);
+  const section = useRef<HTMLElement>(null);
+  useReveal(section, cards.length);
   if (!cards.length) return null;
   return (
-    <section className="pt-9" aria-label={title}>
-      <div className="mx-(--body-gutter) mb-3.5">
+    <section ref={section} className="pt-9" aria-label={title}>
+      <div data-reveal className="mx-(--body-gutter) mb-3.5">
         <h2 className="type-title-2-emphasized">
           {to ? (
             <PrefetchLink to={to} className="group/title inline-flex items-center gap-0.5">
