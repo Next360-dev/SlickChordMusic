@@ -10,6 +10,8 @@ import { config } from '@/config';
 import { useExtension } from '@/extension/useExtension';
 import { isMobileBrowser } from '@/lib/platform';
 import { useUi } from '@/state/ui';
+import { ShortcutHud } from './ShortcutHud';
+import { ShortcutsHelp } from './ShortcutsHelp';
 import { useKeyboardShortcuts } from './useKeyboardShortcuts';
 import { Banner, bannerButtonClass } from './Banner';
 import { MobileTopBar } from './MobileTopBar';
@@ -96,6 +98,8 @@ export function AppShell() {
           <FullScreenPlayer />
         </Suspense>
       )}
+      <ShortcutHud />
+      <ShortcutsHelp />
     </div>
   );
 }

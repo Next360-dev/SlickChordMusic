@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { usePlayer } from '@/state/player';
 import { useUi } from '@/state/ui';
+import { SHORTCUTS } from './shortcuts';
 
 /** Typing in a field shouldn't trigger the player. */
 function typing(target: EventTarget | null): boolean {
@@ -25,57 +25,45 @@ function focusSearch(navigate: ReturnType<typeof useNavigate>) {
 }
 
 /**
- * The web player's shortcuts, which SlickChord matches (report §8): Space
- * play/pause; ⌘/Ctrl+→ / ← next/previous; ⌘/Ctrl+↑ / ↓ volume; ⌘/Ctrl+F or
- * "/" focuses search; Esc closes the full-screen player, else the side panel.
+ * The web player's keyboard shortcuts. The list lives in ./shortcuts (it also
+ * draws the cheat sheet, press ?); this runs it. Search with ⌘/Ctrl+K or F
+ * works from inside a field; everything else waits while you type. Esc closes
+ * the cheat sheet, else the full-screen player, else the side panel.
  */
 export function useKeyboardShortcuts() {
   const navigate = useNavigate();
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey) return;
-      const player = usePlayer.getState();
+      if (event.defaultPrevented || event.altKey || event.isComposing) return;
+      const ui = useUi.getState();
       const command = event.metaKey || event.ctrlKey;
 
-      if (command && (event.key === 'f' || event.key === 'F')) {
+      if (command && !event.shiftKey && ['f', 'k'].includes(event.key.toLowerCase())) {
         event.preventDefault();
         return focusSearch(navigate);
       }
       if (typing(event.target)) return;
 
-      if (event.key === ' ' && !command) {
-        // A focused button already answers Space itself.
-        if ((event.target as HTMLElement | null)?.closest('button, a, [role="slider"]')) return;
-        event.preventDefault();
-        return player.togglePlay();
-      }
-      if (event.key === '/' && !command) {
-        event.preventDefault();
-        return focusSearch(navigate);
-      }
       if (event.key === 'Escape') {
-        const ui = useUi.getState();
+        if (ui.shortcutsHelpOpen) {
+          ui.setShortcutsHelpOpen(false);
+          return;
+        }
         // A menu or dialog over the player closes first, on its own.
         if ((event.target as HTMLElement | null)?.closest('[role="menu"], [role="dialog"]:not([data-full-screen])')) return;
         if (ui.fullScreen) ui.setFullScreen(false);
         else if (ui.sidePanel) ui.closeSidePanel();
         return;
       }
-      if (!command) return;
-      switch (event.key) {
-        case 'ArrowRight':
-          event.preventDefault();
-          return player.next();
-        case 'ArrowLeft':
-          event.preventDefault();
-          return player.previous();
-        case 'ArrowUp':
-          event.preventDefault();
-          return player.setVolume(player.volume + 0.1);
-        case 'ArrowDown':
-          event.preventDefault();
-          return player.setVolume(player.volume - 0.1);
-      }
+
+      // With the cheat sheet open, only "?" (to close it) is live.
+      if (ui.shortcutsHelpOpen && event.key !== '?') return;
+
+      const match = SHORTCUTS.find((s) => s.test(event));
+      if (!match) return;
+      event.preventDefault();
+      if (event.repeat && !match.repeats) return;
+      match.run({ navigate, focusSearch: () => focusSearch(navigate), event });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
