@@ -3,6 +3,7 @@ import { useState, type ComponentType } from 'react';
 import { FaChrome, FaFirefoxBrowser } from 'react-icons/fa';
 import { SiDiscord, SiSpotify, SiYoutubemusic } from 'react-icons/si';
 import type { Capability } from '@slickchord/shared/bridge';
+import { InstallGuide } from '@/components/extension/InstallGuide';
 import { PageHeader } from '@/components/PageHeader';
 import { config } from '@/config';
 import { useExtension, type ExtensionStatus } from '@/extension/useExtension';
@@ -19,6 +20,8 @@ interface Download {
   title: string;
   detail: string;
   href: string;
+  /** The folder the zip holds. */
+  folder: string;
   Icon: ComponentType<{ size?: number; className?: string }>;
   steps: string[];
   updateSteps: string[];
@@ -37,6 +40,7 @@ function downloadsFor(published: PublishedExtension | null): Download[] {
       title: 'Download for Chrome',
       detail: 'Chrome, Edge, Brave and other Chromium browsers',
       href: published ? downloadUrl(published.files.chrome) : config.extensionChromeUrl,
+      folder: folder('chrome'),
       Icon: FaChrome,
       steps: [
         `Extract the zip somewhere you’ll keep it. It holds one folder, ${folder('chrome')}.`,
@@ -55,6 +59,7 @@ function downloadsFor(published: PublishedExtension | null): Download[] {
       title: 'Download for Firefox',
       detail: 'Firefox 128 or newer',
       href: published ? downloadUrl(published.files.firefox) : config.extensionFirefoxUrl,
+      folder: folder('firefox'),
       Icon: FaFirefoxBrowser,
       steps: [
         `Extract the zip. It holds one folder, ${folder('firefox')}.`,
@@ -111,13 +116,11 @@ export default function ExtensionPage() {
   const update = useExtensionUpdate();
   const DOWNLOADS = downloadsFor(usePublishedExtension());
   const auth = useYtAuth();
-  const [chosen, setChosen] = useState<Browser | null>(null);
   const [updating, setUpdating] = useState(false);
   const downloads = [...DOWNLOADS].sort((a, b) => Number(b.browser === currentBrowser) - Number(a.browser === currentBrowser));
   const installedBrowser: Browser | null =
     status.state === 'present' ? (status.extension.info.browser === 'firefox' ? 'firefox' : 'chrome') : null;
   const forUpdate = DOWNLOADS.find((d) => d.browser === (installedBrowser ?? currentBrowser))!;
-  const steps = DOWNLOADS.find((d) => d.browser === chosen)?.steps;
 
   return (
     <div className={settingsUi.centered}>
@@ -188,37 +191,13 @@ export default function ExtensionPage() {
           providers work without it.
         </p>
 
-        <h2 className={settingsUi.sectionHeader}>Get the extension</h2>
-        <section className={settingsUi.group}>
-          {downloads.map(({ browser, title, detail, href, Icon }) => (
-            <a
-              key={browser}
-              className={settingsUi.download}
-              href={href}
-              download
-              onClick={() => setChosen(browser)}
-            >
-              <Icon size={28} className="text-primary" />
-              <span className={settingsUi.downloadText}>
-                <span className={settingsUi.downloadTitle}>{title}</span>
-                <span className={settingsUi.downloadDetail}>
-                  {detail}
-                  {browser === currentBrowser && ' · This browser'}
-                </span>
-              </span>
-              <ChevronRight size={16} strokeWidth={2.4} className={settingsUi.chevron} />
-            </a>
-          ))}
-        </section>
-        {steps ? (
-          <ol className={settingsUi.steps}>
-            {steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        ) : (
-          <p className={settingsUi.footer}>Pick your browser to download the extension and see how to install it.</p>
-        )}
+        <h2 className={settingsUi.sectionHeader}>Install the extension</h2>
+        <InstallGuide
+          builds={DOWNLOADS.map(({ browser, href, folder }) => ({ browser, href, folder }))}
+          initial={currentBrowser}
+          installed={status.state === 'present'}
+          version={status.state === 'present' ? status.extension.info.version : null}
+        />
 
         <h2 className={settingsUi.sectionHeader}>Integrations</h2>
         <section className={settingsUi.group}>
