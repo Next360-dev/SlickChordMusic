@@ -183,7 +183,7 @@ class SlickChordApplication : Application(), SingletonImageLoader.Factory {
                     chain.request().newBuilder()
                         .header(
                             "User-Agent",
-                            "SlickChord/${BuildConfig.VERSION_NAME} (Android; +https://github.com/shivaganesh9515/SlickChord)",
+                            "SlickChord/${BuildConfig.VERSION_NAME} (Android; +https://github.com/shivaganesh9515/SlickChordMusic)",
                         )
                         .build(),
                 )

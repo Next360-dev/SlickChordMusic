@@ -749,7 +749,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
             <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in SlickChord</a>
             <p class="footer-note">
                 Didn’t open automatically? Tap the button above.<br>
-                Don't have SlickChord yet? <a href="https://github.com/shivaganesh9515/SlickChord/releases" target="_blank" rel="noopener">Download it here</a>.
+                Don't have SlickChord yet? <a href="https://github.com/shivaganesh9515/SlickChordMusic/releases" target="_blank" rel="noopener">Download it here</a>.
             </p>
             <script>
                 var intentUri = {{.IntentURI}};

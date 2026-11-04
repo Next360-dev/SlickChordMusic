@@ -1566,7 +1566,7 @@ fun SettingsScreen(
                         textDecoration = TextDecoration.Underline,
                     ),
                 )
-                withLink(LinkAnnotation.Url("https://github.com/shivaganesh9515/SlickChord", linkStyles)) {
+                withLink(LinkAnnotation.Url("https://github.com/shivaganesh9515/SlickChordMusic", linkStyles)) {
                     append("GitHub")
                 }
                 append("  ")

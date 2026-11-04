@@ -6646,7 +6646,7 @@ private fun DesktopSettingsFooter(onLicenses: () -> Unit) {
     Text(
         text = buildAnnotatedString {
             append("slickchord $version  ")
-            withLink(LinkAnnotation.Url("https://github.com/shivaganesh9515/SlickChord", linkStyles)) {
+            withLink(LinkAnnotation.Url("https://github.com/shivaganesh9515/SlickChordMusic", linkStyles)) {
                 append("GitHub")
             }
             append("  ")

@@ -7,5 +7,5 @@ export const config = {
   extensionFirefoxUrl: import.meta.env.VITE_EXTENSION_FIREFOX_URL || '/downloads/slickchord-extension-firefox.zip',
   /** The version the zips above hold, for the "update available" notice. */
   extensionManifestUrl: import.meta.env.VITE_EXTENSION_MANIFEST_URL || '/downloads/extension.json',
-  androidAppUrl: import.meta.env.VITE_ANDROID_APP_URL || 'https://github.com/shivaganesh9515/SlickChord/releases/latest',
+  androidAppUrl: import.meta.env.VITE_ANDROID_APP_URL || 'https://github.com/shivaganesh9515/SlickChordMusic/releases/latest',
 } as const;

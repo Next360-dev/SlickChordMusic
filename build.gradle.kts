@@ -41,8 +41,8 @@ buildscript {
  * No "v" in the name — the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["slickchordVersionCode"] = 30
-extra["slickchordVersionName"] = "1.9.0"
+extra["slickchordVersionCode"] = 31
+extra["slickchordVersionName"] = "1.0.0"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
