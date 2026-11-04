@@ -1,9 +1,7 @@
 name: Deploy backend
 
 on:
-  push:
-    branches: [main]
-    paths: ['backend/**', '.github/workflows/deploy-backend.yml']
+  # Manual only: needs ORACLE_* secrets and a server of our own.
   workflow_dispatch:
 
 concurrency:

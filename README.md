@@ -14,16 +14,12 @@
 [![Latest release](https://img.shields.io/github/v/release/shivaganesh9515/SlickChordMusic?style=for-the-badge&labelColor=0d1117)](https://github.com/shivaganesh9515/SlickChordMusic/releases)
 [![License](https://img.shields.io/github/license/shivaganesh9515/SlickChordMusic?style=for-the-badge&labelColor=0d1117)](https://github.com/shivaganesh9515/SlickChordMusic/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/shivaganesh9515/SlickChordMusic/total?style=for-the-badge&labelColor=0d1117)](https://github.com/shivaganesh9515/SlickChordMusic/releases)
-[![Listening now](https://api.bitchord.kushagrasingh.in/api/stats/live/badge.svg)](https://api.bitchord.kushagrasingh.in/api/stats/live)
 
 <br/>
 
-[**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Support**](#support) · [**Disclaimer**](#disclaimer)
+[**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Disclaimer**](#disclaimer)
 
 <br/>
-
-<a href="https://fmhy.net/mobile#youtube-music" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/available/fmhy/cozy.svg" alt="Featured on FMHY" height="55"/></a>
-<a href="https://trendshift.io/repositories/177639?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177639" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177639" alt="kushagrasinghx%2FSlickChord | Trendshift" width="250" height="55"/></a>
 
 </div>
 
@@ -106,27 +102,9 @@ We welcome contributions to SlickChord! Please review our [Contributing Guide](C
 
 [**Contributing Guide**](CONTRIBUTING.md) · [**Code of Conduct**](CODE_OF_CONDUCT.md) · [**Maintainers**](MAINTAINERS.md) · [**Additional Docs**](ADDITIONAL.md)
 
-### Thanks to all contributors ❤
+### Credits
 
-<a href="https://github.com/shivaganesh9515/SlickChordMusic/graphs/contributors">
-  <img src="https://raw.githubusercontent.com/shivaganesh9515/SlickChordMusic/contributors/contributors.svg" />
-</a>
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="support"></a>Support</h1>
-
-SlickChord is free and always will be — if it's earned a spot in your rotation, you can chip in here:
-
-<a href="https://ko-fi.com/kushagrasinghx" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/kofi-singular-alt/cozy.svg" alt="Support me on Ko-fi" height="55"/></a>
-<a href="https://paypal.me/kuxhagrasingh" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/paypal-plural/cozy.svg" alt="Support us on PayPal" height="55"/></a>
-
-<br/>
-<img src="upi_support.jpg" alt="UPI Support" width="250" />
+SlickChord is based on [BitChord](https://github.com/kushagrasinghx/BitChord) by [@kushagrasinghx](https://github.com/kushagrasinghx) and its contributors. Thank you to everyone who built it.
 
 </div>
 

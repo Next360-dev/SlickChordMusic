@@ -1,16 +1,15 @@
-import markSvg from '@/assets/logo-mark.svg?raw';
+import markPng from '@/assets/logo-mark.png';
 
-// SlickChord's mark, the same file the desktop app ships, recoloured to
-// currentColor so it follows the text colour it sits in.
-const markup = markSvg.replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"');
-
+// SlickChord's app icon, shown square at the height the old wide mark had.
 export function LogoMark({ size = 20, className }: { size?: number; className?: string }) {
+  const side = (size * 484) / 730;
   return (
-    <span
+    <img
       aria-hidden="true"
+      alt=""
+      src={markPng}
       className={className}
-      style={{ display: 'inline-flex', width: size, height: (size * 484) / 730 }}
-      dangerouslySetInnerHTML={{ __html: markup }}
+      style={{ display: 'inline-flex', width: side, height: side }}
     />
   );
 }

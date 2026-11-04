@@ -16,7 +16,7 @@ The following behaviors are unacceptable within the project:
 
 ## Reporting
 If you experience or witness unacceptable behavior, report it privately to the project maintainer:
-- Email: `kushagrasinghx@gmail.com`
+- GitHub: open a private report via the repository's Security tab, or message [@shivaganesh9515](https://github.com/shivaganesh9515)
 
 Reports will be handled privately and with appropriate discretion.
 
