@@ -1,5 +1,6 @@
 package com.music.slickchord.wear.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -102,10 +103,9 @@ fun AmbientPlayer(np: NowPlaying, ambient: Ambient) {
             )
         }
         // The Home page's mark, as Spotify keeps its own at the foot of the AOD.
-        Icon(
+        Image(
             painter = painterResource(R.drawable.ic_logo),
             contentDescription = null,
-            tint = secondary,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .offset(shift.x.dp, shift.y.dp)
@@ -115,5 +115,5 @@ fun AmbientPlayer(np: NowPlaying, ambient: Ambient) {
     }
 }
 
-/** ic_logo's viewport, 730 x 484 — as the phone's Home draws it. */
-private const val LOGO_ASPECT = 730f / 484f
+/** ic_logo is square. */
+private const val LOGO_ASPECT = 1f
