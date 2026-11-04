@@ -59,7 +59,7 @@ Then open `http://localhost:5173/extension`. It shows "Installed", with the vers
 
 | Variable | Where | Default |
 |---|---|---|
-| `SLICKCHORD_SITE_ORIGINS` | extension build | `https://slickchord.in,https://slickchord-8bw.pages.dev,http://localhost:5173` (store builds leave out localhost). Comma-separated origins the extension serves; replaces the default |
+| `SLICKCHORD_SITE_ORIGINS` | extension build | `http://localhost:5173` (a store build must set this to the origin you host). Comma-separated origins the extension serves; replaces the default |
 | `SLICKCHORD_STORE_BUILD=1` | extension build | Leaves out the dev `key` for a Chrome Web Store upload |
 | `VITE_EXTENSION_ID_CHROMIUM` | app (`app/.env.local`) | The pinned dev id. Set it for a store-built extension |
 | `VITE_ANDROID_APP_URL` | app | The GitHub releases page |

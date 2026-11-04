@@ -1,9 +1,3 @@
-/** The web player's production origin. */
-export const PRODUCTION_ORIGIN = 'https://slickchord.in';
-
-/** The same site at its Cloudflare Pages address (the production branch's deploy). */
-const PAGES_ORIGIN = 'https://slickchord-8bw.pages.dev';
-
 /** The Vite dev server (web/app/vite.config.ts pins the port). */
 const DEV_ORIGIN = 'http://localhost:5173';
 
@@ -12,14 +6,20 @@ const DEV_ORIGIN = 'http://localhost:5173';
  * this list, and it becomes externally_connectable (Chromium), the relay's
  * content-script matches (Firefox) and the DNR rules' initiatorDomains.
  *
- * slickchord.in and its pages.dev address always, and the dev server too except in a store build
- * (SLICKCHORD_STORE_BUILD=1), so a published extension never answers a page on
- * localhost. SLICKCHORD_SITE_ORIGINS (comma-separated) replaces the list. The
- * first origin is the one the popup and homepage_url link to.
+ * By default only the local dev server is trusted. SlickChord has no hosted
+ * web player yet, so a store build (SLICKCHORD_STORE_BUILD=1) must name the
+ * origin(s) it serves in SLICKCHORD_SITE_ORIGINS (comma-separated, replaces the
+ * list); it refuses to build otherwise, because the extension hands the pages it
+ * trusts access to the user's YouTube and Spotify sessions and must never trust
+ * a host the project does not control. The first origin is the one the popup and
+ * homepage_url link to.
  */
+if (process.env.SLICKCHORD_STORE_BUILD === '1' && !process.env.SLICKCHORD_SITE_ORIGINS) {
+  throw new Error('SLICKCHORD_SITE_ORIGINS must be set for a store build (the web player origin you host).');
+}
+
 export const SITE_ORIGINS: string[] = (
-  process.env.SLICKCHORD_SITE_ORIGINS ??
-  [PRODUCTION_ORIGIN, PAGES_ORIGIN, ...(process.env.SLICKCHORD_STORE_BUILD === '1' ? [] : [DEV_ORIGIN])].join(',')
+  process.env.SLICKCHORD_SITE_ORIGINS ?? DEV_ORIGIN
 )
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
