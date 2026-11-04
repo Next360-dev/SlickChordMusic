@@ -82,7 +82,7 @@ function FolderPicture({ name, open }: { name: string; open?: boolean }) {
 function AddressPicture({ address }: { address: string }) {
   return (
     <div className={frame}>
-      <div className="flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] text-white/85">
+      <div className="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-[13px] text-white/85 ring-1 ring-white/10">
         <span className="size-2.5 rounded-full bg-white/30" aria-hidden="true" />
         <span className="truncate font-mono">{address}</span>
         <motion.span aria-hidden="true" className="ml-px h-4 w-px bg-white" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
@@ -122,7 +122,7 @@ function ButtonsPicture({ labels, pick }: { labels: string[]; pick: number }) {
   return (
     <div className={`${frame} flex flex-wrap items-center gap-2.5`}>
       {labels.map((label, i) => {
-        const chip = <span className="rounded-lg bg-white/12 px-3 py-1.5 text-[13px] font-medium text-white">{label}</span>;
+        const chip = <span className="rounded-lg bg-[#2d2d2d] px-3 py-1.5 text-[13px] font-medium text-white ring-1 ring-white/12">{label}</span>;
         return i === pick ? <Pulse key={label}>{chip}</Pulse> : <span key={label} className="opacity-45">{chip}</span>;
       })}
     </div>
@@ -139,9 +139,9 @@ interface Step {
 }
 
 const button =
-  'inline-flex items-center gap-2 rounded-full bg-[#7cf05c] px-4 py-2 text-[13px] font-semibold text-black hover:brightness-110 focus-visible:outline-2 focus-visible:outline-white/70';
+  'inline-flex items-center gap-2 rounded-xl bg-[#7cf05c] px-4 py-2.5 text-[14px] font-semibold text-black shadow-[0_1px_0_rgba(255,255,255,0.35)_inset] transition-[filter,transform] hover:brightness-110 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-white/70';
 const ghost =
-  'inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1.5 text-[13px] font-semibold text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white/70';
+  'inline-flex items-center gap-2 rounded-xl bg-[#262626] px-3.5 py-2 text-[13px] font-semibold text-white ring-1 ring-white/12 transition-[background-color,transform] hover:bg-[#333] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-white/70';
 
 function useSteps(browser: GuideBrowser, build: GuideBuild, copy: (text: string) => void, copied: string | null, onDownload: () => void): Step[] {
   const chrome = browser === 'chrome';
@@ -349,7 +349,7 @@ export function InstallGuide({ builds, initial, installed, version }: InstallGui
                           </button>
                         )}
                         {i > 0 && (
-                          <button type="button" className="inline-flex items-center gap-1 px-1.5 py-1.5 text-[13px] text-secondary hover:text-primary" onClick={() => setCurrent(i - 1)}>
+                          <button type="button" className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-[13px] text-secondary hover:bg-white/8 hover:text-primary" onClick={() => setCurrent(i - 1)}>
                             <ChevronLeft size={15} strokeWidth={2.6} /> Back
                           </button>
                         )}
