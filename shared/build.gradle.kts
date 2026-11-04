@@ -64,6 +64,6 @@ kotlin {
 }
 
 android {
-    namespace = "com.music.slickchord.shared"
+    namespace = "com.music.bitchord.shared"
     compileSdk = 36
 }

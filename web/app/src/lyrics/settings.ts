@@ -20,7 +20,7 @@ interface LyricsSettings {
   reset: () => void;
 }
 
-const KEY = 'slickchord:lyrics';
+const KEY = 'bitchord:lyrics';
 type Saved = Pick<LyricsSettings, 'order' | 'disabled' | 'preferSyllables' | 'paxsenixKey'>;
 
 const DEFAULTS: Saved = {

@@ -7,7 +7,7 @@ plugins {
 }
 
 /*
- * SlickChord for Wear OS: a remote for the phone app, not a second player.
+ * BitChord for Wear OS: a remote for the phone app, not a second player.
  *
  * It holds no library, streams nothing and runs no Palette or blur of its own —
  * the phone sends it what is playing, the cover as a 240px JPEG, and the mesh
@@ -16,8 +16,8 @@ plugins {
  *
  * It has to share the phone app's application id *and* signing key, because the
  * Wearable Data Layer only delivers between apps that match on both. So:
- *   dev  -> com.dev.slickchord   pairs only with the phone's dev build
- *   prod -> com.music.slickchord pairs only with the phone's prod build
+ *   dev  -> com.dev.bitchord   pairs only with the phone's dev build
+ *   prod -> com.music.bitchord pairs only with the phone's prod build
  * and each build type is signed exactly the way the phone's is (debug key for
  * debug, the release keystore for release), so a watch build pairs with the
  * phone build of the same variant.
@@ -28,20 +28,20 @@ val signing = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
-val betaSuffix = rootProject.extra["slickchordBetaSuffix"] as String
+val betaSuffix = rootProject.extra["bitchordBetaSuffix"] as String
 
 android {
-    namespace = "com.music.slickchord.wear"
+    namespace = "com.music.bitchord.wear"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.music.slickchord"
+        applicationId = "com.music.bitchord"
         // Wear OS 3, the oldest a Galaxy Watch 4 ever shipped with.
         minSdk = 30
         targetSdk = 36
         // The phone's version — see the root build.gradle.kts.
-        versionCode = rootProject.extra["slickchordVersionCode"] as Int
-        versionName = rootProject.extra["slickchordVersionName"] as String
+        versionCode = rootProject.extra["bitchordVersionCode"] as Int
+        versionName = rootProject.extra["bitchordVersionName"] as String
     }
 
     sourceSets {
@@ -53,12 +53,12 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.dev.slickchord"
-            resValue("string", "app_name", "SlickChord Dev")
+            applicationId = "com.dev.bitchord"
+            resValue("string", "app_name", "BitChord Dev")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "SlickChord")
+            resValue("string", "app_name", "BitChord")
         }
     }
 
@@ -81,11 +81,11 @@ android {
          * signs with the debug key — that is the part pairing depends on — but a
          * debuggable, un-R8'd Compose app is the slow kind, and on a watch CPU
          * that is the difference between a smooth crown and a stuttering one.
-         * Pass -Pslickchord.wearDebuggable=true to get a debugger back.
+         * Pass -Pbitchord.wearDebuggable=true to get a debugger back.
          */
         debug {
             if (betaSuffix.isNotEmpty()) versionNameSuffix = "-$betaSuffix"
-            val debuggable = providers.gradleProperty("slickchord.wearDebuggable").orNull == "true"
+            val debuggable = providers.gradleProperty("bitchord.wearDebuggable").orNull == "true"
             isDebuggable = debuggable
             isMinifyEnabled = !debuggable
             isShrinkResources = !debuggable
@@ -136,10 +136,10 @@ kotlin {
     }
 }
 
-// Named after the phone APKs (SlickChord-v1.8.apk) but with their own prefix, so
-// the phone's updater — which only takes assets starting "SlickChord-" — can never
+// Named after the phone APKs (BitChord-v1.8.apk) but with their own prefix, so
+// the phone's updater — which only takes assets starting "BitChord-" — can never
 // pick a watch APK by mistake.
-base.archivesName.set("SlickChordWear")
+base.archivesName.set("BitChordWear")
 
 dependencies {
     implementation("androidx.wear.compose:compose-material3:1.6.2")

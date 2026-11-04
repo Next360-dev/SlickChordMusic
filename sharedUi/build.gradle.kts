@@ -103,7 +103,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.music.slickchord.sharedui"
+    namespace = "com.music.bitchord.sharedui"
     compileSdk = 36
     defaultConfig {
         minSdk = 26
@@ -112,6 +112,6 @@ android {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "com.music.slickchord.sharedui.resources"
+    packageOfResClass = "com.music.bitchord.sharedui.resources"
     generateResClass = always
 }

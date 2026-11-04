@@ -24,7 +24,7 @@ export const useAppleSettings = create<{
       setArtistArt: (artistArt) => set({ artistArt }),
       setMotion: (motion) => set({ motion }),
     }),
-    { name: 'slickchord:apple', version: 1 },
+    { name: 'bitchord:apple', version: 1 },
   ),
 );
 

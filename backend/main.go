@@ -18,13 +18,13 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/KabirSinghBhatia/SlickChord/backend/clock"
-	"github.com/KabirSinghBhatia/SlickChord/backend/codes"
-	"github.com/KabirSinghBhatia/SlickChord/backend/config"
-	"github.com/KabirSinghBhatia/SlickChord/backend/hub"
-	"github.com/KabirSinghBhatia/SlickChord/backend/party"
-	"github.com/KabirSinghBhatia/SlickChord/backend/presence"
-	"github.com/KabirSinghBhatia/SlickChord/backend/protocol"
+	"github.com/KabirSinghBhatia/BitChord/backend/clock"
+	"github.com/KabirSinghBhatia/BitChord/backend/codes"
+	"github.com/KabirSinghBhatia/BitChord/backend/config"
+	"github.com/KabirSinghBhatia/BitChord/backend/hub"
+	"github.com/KabirSinghBhatia/BitChord/backend/party"
+	"github.com/KabirSinghBhatia/BitChord/backend/presence"
+	"github.com/KabirSinghBhatia/BitChord/backend/protocol"
 )
 
 var (
@@ -77,7 +77,7 @@ func main() {
 	handler := corsMiddleware(mux)
 
 	addr := fmt.Sprintf("0.0.0.0:%d", config.Port)
-	log.Printf("SlickChord Listen Together (Go) starting on %s...", addr)
+	log.Printf("BitChord Listen Together (Go) starting on %s...", addr)
 	server := &http.Server{
 		Addr:              addr,
 		Handler:           handler,
@@ -219,13 +219,13 @@ func parseBearerToken(r *http.Request) string {
 }
 
 // Browsers cannot set headers on a WebSocket handshake, so the web player
-// offers its token as a subprotocol instead: "slickchord.v1, slickchord.token.<hex>".
+// offers its token as a subprotocol instead: "bitchord.v1, bitchord.token.<hex>".
 // It still stays out of the URL, and so out of access logs, which is the reason
-// the header was chosen; the server answers with "slickchord.v1" alone and never
+// the header was chosen; the server answers with "bitchord.v1" alone and never
 // echoes the token.
 const (
-	socketProtocol    = "slickchord.v1"
-	socketTokenPrefix = "slickchord.token."
+	socketProtocol    = "bitchord.v1"
+	socketTokenPrefix = "bitchord.token."
 )
 
 // parseSocketToken reads the party token from the Authorization header (the
@@ -250,7 +250,7 @@ func handleRoot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	jsonResponse(w, http.StatusOK, map[string]interface{}{
-		"service":    "slickchord-listen-together",
+		"service":    "bitchord-listen-together",
 		"members":    store.MemberCount(),
 		"parties":    store.Len(),
 		"serverMs":   clock.NowMs(),
@@ -605,7 +605,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SlickChord Listen Together - Party {{.Code}}</title>
+    <title>BitChord Listen Together - Party {{.Code}}</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -740,7 +740,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                 <span>Listen Together • {{.MemberCount}} in party</span>
             </div>
             <h1>Join the Music Party</h1>
-            <p class="subtitle">Opening SlickChord to sync playback in real time.</p>
+            <p class="subtitle">Opening BitChord to sync playback in real time.</p>
             <div class="code-box">
                 <div class="code-label">Party Code</div>
                 <div class="code-val">{{.Code}}</div>
@@ -748,10 +748,10 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                     <div class="now-playing">🎵 {{.CurrentSongTitle}} - {{.CurrentSongArtist}}</div>
                 {{end}}
             </div>
-            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in SlickChord</a>
+            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in BitChord</a>
             <p class="footer-note">
                 Didn’t open automatically? Tap the button above.<br>
-                Don't have SlickChord yet? <a href="https://github.com/shivaganesh9515/SlickChordMusic/releases" target="_blank" rel="noopener">Download it here</a>.
+                Don't have BitChord yet? <a href="https://github.com/kushagrasinghx/BitChord/releases" target="_blank" rel="noopener">Download it here</a>.
             </p>
             <script>
                 var intentUri = {{.IntentURI}};
@@ -828,8 +828,8 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	deepLink := fmt.Sprintf("slickchord://party/%s?server=%s", url.PathEscape(code), url.QueryEscape(origin))
-	intentURI := fmt.Sprintf("intent://party/%s?server=%s#Intent;scheme=slickchord;end", url.PathEscape(code), url.QueryEscape(origin))
+	deepLink := fmt.Sprintf("bitchord://party/%s?server=%s", url.PathEscape(code), url.QueryEscape(origin))
+	intentURI := fmt.Sprintf("intent://party/%s?server=%s#Intent;scheme=bitchord;end", url.PathEscape(code), url.QueryEscape(origin))
 
 	currentSongTitle := ""
 	currentSongArtist := ""
