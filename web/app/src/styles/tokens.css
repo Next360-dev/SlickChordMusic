@@ -155,8 +155,8 @@
   :root {
     color-scheme: dark;
 
-    --pageBG: #1f1f1f;
-    --pageBG-rgb: 31, 31, 31;
+    --pageBG: #000000;
+    --pageBG-rgb: 0, 0, 0;
 
     --systemPrimary: #ffffffeb;
     --systemSecondary: #ffffffa3;
@@ -191,7 +191,7 @@
 
     --systemStandardThinMaterialSover: #28282880;
     --systemStandardThickMaterialSover: #282828b3;
-    --systemHeaderMaterialSover: #1e1e1ecc;
+    --systemHeaderMaterialSover: #000000cc;
 
     --navSidebarSelectedState: #ffffff0d;
     --tracklistHoverColor: #ffffff0f;
