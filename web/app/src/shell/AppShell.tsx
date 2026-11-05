@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { resumeSession } from '@/party/listenTogether';
 import { startPartySync } from '@/party/partySync';
 import { useDiscordPresence } from '@/playback/discordPresence';
@@ -10,6 +10,7 @@ import { config } from '@/config';
 import { useExtension } from '@/extension/useExtension';
 import { isMobileBrowser } from '@/lib/platform';
 import { useUi } from '@/state/ui';
+import { MobileGate } from './MobileGate';
 import { ShortcutHud } from './ShortcutHud';
 import { ShortcutsHelp } from './ShortcutsHelp';
 import { useKeyboardShortcuts } from './useKeyboardShortcuts';
@@ -19,7 +20,9 @@ import { PlayerBar } from './PlayerBar';
 import { SidePanel } from './SidePanel';
 import { Sidebar } from './Sidebar';
 
-const mobile = isMobileBrowser();
+// ?mobile-gate previews the phone screen on a desktop browser; development builds only.
+const previewGate = import.meta.env.DEV && location.search.includes('mobile-gate');
+const mobile = isMobileBrowser() || previewGate;
 
 // It carries am-lyrics; loaded the first time it opens, as the side panel's lyrics are.
 const FullScreenPlayer = lazy(() => import('./FullScreenPlayer').then((m) => ({ default: m.FullScreenPlayer })));
@@ -44,6 +47,12 @@ export function AppShell() {
   const bannerDismissed = useUi((s) => s.installBannerDismissed);
   const dismissBanner = useUi((s) => s.dismissInstallBanner);
   const fullScreen = useUi((s) => s.fullScreen);
+  // A phone browser can't run the extension: lead with the app. "Continue on the web" is remembered for the tab.
+  const [gateOpen, setGateOpen] = useState(() => mobile && sessionStorage.getItem('slickchord:mobile-gate-dismissed') !== '1');
+  const continueOnWeb = () => {
+    sessionStorage.setItem('slickchord:mobile-gate-dismissed', '1');
+    setGateOpen(false);
+  };
 
   let banner = null;
   if (mobile) {
@@ -100,6 +109,7 @@ export function AppShell() {
       )}
       <ShortcutHud />
       <ShortcutsHelp />
+      {gateOpen && (extension.state !== 'present' || previewGate) && <MobileGate onContinue={continueOnWeb} />}
     </div>
   );
 }
